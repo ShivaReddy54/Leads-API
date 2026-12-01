@@ -1,5 +1,19 @@
 import express, { type Express } from 'express';
-import * as helmet from 'helmet';
+import {
+  contentSecurityPolicy,
+  crossOriginEmbedderPolicy,
+  crossOriginOpenerPolicy,
+  crossOriginResourcePolicy,
+  originAgentCluster,
+  referrerPolicy,
+  strictTransportSecurity,
+  xContentTypeOptions,
+  xDnsPrefetchControl,
+  xDownloadOptions,
+  xFrameOptions,
+  xPermittedCrossDomainPolicies,
+  xXssProtection,
+} from 'helmet';
 import { apiKeyAuth } from './middleware/apiKeyAuth.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { methodNotAllowed, notFound } from './middleware/notFound.js';
@@ -11,7 +25,21 @@ export function buildApp(): Express {
   app.disable('x-powered-by');
 
   // Security headers.
-  app.use(helmet.default());
+  app.use(
+    contentSecurityPolicy(),
+    crossOriginEmbedderPolicy(),
+    crossOriginOpenerPolicy(),
+    crossOriginResourcePolicy(),
+    originAgentCluster(),
+    referrerPolicy(),
+    strictTransportSecurity(),
+    xContentTypeOptions(),
+    xDnsPrefetchControl(),
+    xDownloadOptions(),
+    xFrameOptions(),
+    xPermittedCrossDomainPolicies(),
+    xXssProtection()
+  );
 
   // Auth runs BEFORE body parsing: an unauthenticated request never gets a
   // more specific error (404, parse error, ...) than 401. Auth beats 404.
