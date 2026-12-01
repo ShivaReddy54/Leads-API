@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+coverage/
+.vercel
+*.log
+.DS_Store
+
+read.txt
+cmds.txt

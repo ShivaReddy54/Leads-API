@@ -1,0 +1,13 @@
+import { buildApp } from './src/app.js';
+
+const app = buildApp();
+
+// On Vercel the app is imported as a serverless function — never bind a port there.
+if (process.env.VERCEL !== '1') {
+  const port = Number(process.env.PORT ?? 3000);
+  app.listen(port, () => {
+    console.log(`leads-api listening on http://localhost:${port}`);
+  });
+}
+
+export default app;
