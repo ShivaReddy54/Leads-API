@@ -75,7 +75,7 @@ The gitleaks job in CI scans the full history on every push as a second safety n
 ## 4. Vercel (hosting)
 
 1. vercel.com → Add New → Project → import the `leads-api` repo.
-2. Framework preset: Express (auto-detected; if not, "Other"). No build settings needed.
+2. Framework preset: Express (auto-detected; if not, "Other"). `vercel.json` runs `npm run build` during deployment.
 3. Environment Variables (Production + Preview):
    - `DATABASE_URL` — the transaction pooler URL
    - `API_KEYS` — `your_key,reviewer_key` (comma-separated)
