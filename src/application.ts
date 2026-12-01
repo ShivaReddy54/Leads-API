@@ -21,7 +21,10 @@ import leadsRoutes from './routes/leads.routes.js';
 import healthRoutes from './routes/health.routes.js';
 
 export function buildApp(): Express {
-  const app = express();
+  return configureApp(express());
+}
+
+export function configureApp(app: Express): Express {
   app.disable('x-powered-by');
 
   // Apply Helmet's default security headers.

@@ -1,6 +1,7 @@
-import { buildApp } from './src/application.js';
+import express from 'express';
+import { configureApp } from './src/application.js';
 
-const app = buildApp();
+const app = configureApp(express());
 
 // On Vercel the app is imported as a serverless function — never bind a port there.
 if (process.env.VERCEL !== '1') {
