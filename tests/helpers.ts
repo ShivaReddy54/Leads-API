@@ -1,5 +1,5 @@
 import request from 'supertest';
-import { buildApp } from '../src/app.js';
+import { buildApp } from '../src/application.js';
 import { sql } from '../src/db/client.js';
 
 if (!process.env.DATABASE_URL) {

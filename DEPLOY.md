@@ -29,7 +29,7 @@ git init -b main
 
 # Stage 1 — scaffold
 git add package.json package-lock.json tsconfig.json .gitignore .env.example index.ts \
-        vitest.config.ts src/app.ts src/config src/domain/lead.ts src/domain/errors.ts \
+        vitest.config.ts src/application.ts src/config src/domain/lead.ts src/domain/errors.ts \
         src/routes/health.routes.ts
 git commit -m "chore: scaffold express + typescript project"
 

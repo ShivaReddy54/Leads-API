@@ -24,7 +24,7 @@ export function buildApp(): Express {
   const app = express();
   app.disable('x-powered-by');
 
-  // Security headers.
+  // Apply Helmet's default security headers.
   app.use(
     contentSecurityPolicy(),
     crossOriginEmbedderPolicy(),
